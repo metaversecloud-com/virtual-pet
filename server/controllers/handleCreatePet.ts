@@ -141,9 +141,8 @@ export const handleCreatePet = async (req: Request, res: Response): Promise<Reco
     }
 
     const results = await Promise.allSettled(promises);
-    results.forEach((result) => {
-      if (result.status === "rejected") console.error(result.reason);
-    });
+    // The first promise saves the pet. If it failed the pet does not exist, so the request must fail too.
+    if (results[0].status === "rejected") throw results[0].reason;
 
     return res.json({ isPetOwner: true, petStatus: pet, selectedPetId, pets: updatedPets, visitorInventory });
   } catch (error) {
