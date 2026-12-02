@@ -10,7 +10,7 @@ export const handleSpawnPet = async (req: Request, res: Response): Promise<Recor
     const { pets, visitor, visitorInventory } = await getVisitorAndPetStatus(credentials);
 
     const petStatus = pets ? pets[selectedPetId] : null;
-    if (!petStatus) throw new Error("No pet status found for visitor");
+    if (!petStatus) throw "No pet status found for visitor";
 
     await spawnPetNpc({
       credentials,

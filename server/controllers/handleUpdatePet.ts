@@ -11,7 +11,7 @@ export const handleUpdatePet = async (req: Request, res: Response): Promise<Reco
     const { pets, visitor, visitorInventory, petVisitorPosition } = await getVisitorAndPetStatus(credentials);
 
     const petStatus = pets ? pets[selectedPetId] : null;
-    if (!petStatus) throw new Error("No pet status found for visitor");
+    if (!petStatus) throw "No pet status found for visitor";
 
     petStatus.username = displayName || username;
     petStatus.name = selectedName;

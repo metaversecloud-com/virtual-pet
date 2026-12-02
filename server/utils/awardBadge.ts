@@ -18,7 +18,11 @@ export const awardBadge = async ({
     const inventoryItems = await getCachedInventoryItems({ credentials });
 
     const inventoryItem = inventoryItems?.find((item) => item.name === badgeName);
-    if (!inventoryItem) throw new Error(`Inventory item ${badgeName} not found in ecosystem`);
+    if (!inventoryItem) {
+      // Not every ecosystem has every badge configured: skip it instead of failing.
+      console.info(JSON.stringify({ level: "info", event: "badge_not_configured", badgeName }));
+      return { success: false };
+    }
 
     await visitor.grantInventoryItem(inventoryItem, 1);
 

@@ -54,7 +54,9 @@ export const handleExecuteAction = async (req: Request, res: Response): Promise<
           duration: 3,
           position: petVisitorPosition,
         })
-        .catch((error) => console.error(error)),
+        .catch((error) =>
+          errorHandler({ error, functionName: "handleExecuteAction", message: "Error triggering particle effects" }),
+        ),
     );
 
     const {
@@ -242,7 +244,8 @@ export const handleExecuteAction = async (req: Request, res: Response): Promise<
 
     const results = await Promise.allSettled(promises);
     results.forEach((result) => {
-      if (result.status === "rejected") console.error(result.reason);
+      if (result.status === "rejected")
+        errorHandler({ error: result.reason, functionName: "handleExecuteAction", message: "Error in side effect" });
     });
 
     return res.json({

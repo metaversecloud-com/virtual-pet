@@ -68,7 +68,12 @@ export const grantExpression = async ({
           message: "Error firing toast",
         }),
       );
-  } catch (error) {
+  } catch (error: any) {
+    // 404 "No expressions found.": this pet's emote is not configured in the ecosystem.
+    if (error?.status === 404) {
+      console.info(JSON.stringify({ level: "info", event: "expression_not_configured", petType }));
+      return;
+    }
     return errorHandler({
       error,
       functionName: "grantExpression",
